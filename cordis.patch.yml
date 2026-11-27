@@ -1,0 +1,9 @@
+# dsh-reveal-links：只插入 Host 一行；浏览器半侧由 package.json 的 dsh.client 自动注入。
+# 不要再写 dsh-reveal-links/client 行（Node 侧 import 浏览器代码会报 window is not defined）。
+- insert:
+    - id: dsh-reveal-links
+      name: dsh-reveal-links
+      inject: [ webServer, connection ]
+      config:
+        allowAnyPath: true
+        verbose: false

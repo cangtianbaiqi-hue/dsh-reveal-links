@@ -1,0 +1,23 @@
+{
+  "name": "dsh-reveal-links",
+  "version": "0.1.0",
+  "description": "智能体消息里的绝对路径变成链接；右键路径/引用文件/文件卡片/智能体插入的图片，在资源管理器中打开所在文件夹。左键保持原样。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["lib", "cordis.patch.yml", "README.md", "LICENSE", "CHANGELOG.md"],
+  "scripts": { "test": "node --test test/index.test.js" },
+  "license": "MIT",
+  "os": ["win32"],
+  "keywords": ["dsh", "dsh-plugin", "path", "explorer", "reveal"],
+  "dsh": {
+    "client": { "platform": "web", "inject": [] },
+    "bundle": { "patch": "./cordis.patch.yml" }
+  },
+  "peerDependencies": { "@deepseek-ai/cordis": "^4.0.1" },
+  "engines": { "node": ">=18" }
+}
